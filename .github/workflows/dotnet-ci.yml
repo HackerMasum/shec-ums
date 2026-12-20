@@ -31,11 +31,17 @@ jobs:
       - name: Restore API
         run: dotnet restore src/ShEC.UMS.Api/ShEC.UMS.Api.csproj
 
-      - name: Restore tests
+      - name: Restore Domain tests
         run: dotnet restore tests/ShEC.UMS.Domain.Tests/ShEC.UMS.Domain.Tests.csproj
+
+      - name: Restore Application tests
+        run: dotnet restore tests/ShEC.UMS.Application.Tests/ShEC.UMS.Application.Tests.csproj
 
       - name: Build API
         run: dotnet build src/ShEC.UMS.Api/ShEC.UMS.Api.csproj --configuration Release --no-restore
 
-      - name: Run tests
+      - name: Run Domain tests
         run: dotnet test tests/ShEC.UMS.Domain.Tests/ShEC.UMS.Domain.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
+
+      - name: Run Application tests
+        run: dotnet test tests/ShEC.UMS.Application.Tests/ShEC.UMS.Application.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"

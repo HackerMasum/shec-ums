@@ -1,10 +1,13 @@
-﻿using ShEC.UMS.Infrastructure;
+﻿using ShEC.UMS.Api.Endpoints;
+using ShEC.UMS.Application.Students;
+using ShEC.UMS.Infrastructure;
 using ShEC.UMS.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddOpenApi();
 builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddScoped<IStudentService, StudentService>();
 
 var app = builder.Build();
 
@@ -36,5 +39,7 @@ app.MapGet("/health/database", async (
             StatusCodes.Status503ServiceUnavailable);
 })
 .WithName("DatabaseHealthCheck");
+
+app.MapStudentEndpoints();
 
 app.Run();

@@ -51,6 +51,25 @@ public sealed class Student
             lastName);
     }
 
+    public void Update(
+        string studentNumber,
+        string firstName,
+        string lastName)
+    {
+        var number = NormalizeRequired(
+            studentNumber, nameof(studentNumber), 50);
+
+        var first = NormalizeRequired(
+            firstName, nameof(firstName), 100);
+
+        var last = NormalizeRequired(
+            lastName, nameof(lastName), 100);
+
+        StudentNumber = number;
+        FirstName = first;
+        LastName = last;
+    }
+
     private static string NormalizeRequired(
         string value,
         string parameterName,
