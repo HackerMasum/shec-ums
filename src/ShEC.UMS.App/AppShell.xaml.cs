@@ -1,21 +1,33 @@
 using ShEC.UMS.App.Services.Authentication;
+using ShEC.UMS.App.ViewModels.Shell;
+using ShEC.UMS.App.Views.Workspace;
 
 namespace ShEC.UMS.App;
 
 public partial class AppShell : Shell
 {
     private readonly IAuthenticationService _authentication;
+    private readonly WorkspacePage _workspace;
+
     private bool _isSigningOut;
 
     public bool IsSigningOut => _isSigningOut;
 
     public event EventHandler? LogoutCompleted;
 
-    public AppShell(IAuthenticationService authentication)
+    public AppShell(
+        IAuthenticationService authentication,
+        AppShellViewModel viewModel)
     {
         InitializeComponent();
 
         _authentication = authentication;
+
+        _workspace = new WorkspacePage(viewModel);
+
+        _workspace.SignOutRequested += OnLogoutClicked;
+
+        WorkspaceContent.Content = _workspace;
     }
 
     private async void OnLogoutClicked(
@@ -28,7 +40,7 @@ public partial class AppShell : Shell
         }
 
         _isSigningOut = true;
-        LogoutToolbarItem.IsEnabled = false;
+        _workspace.SetSignOutEnabled(false);
 
         var signedOut = false;
 
@@ -66,7 +78,8 @@ public partial class AppShell : Shell
         finally
         {
             _isSigningOut = false;
-            LogoutToolbarItem.IsEnabled = true;
+
+            _workspace.SetSignOutEnabled(true);
 
             if (signedOut)
             {

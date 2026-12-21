@@ -1,3 +1,5 @@
+using ShEC.UMS.App.ViewModels.Shell;
+using ShEC.UMS.App.Services.Navigation;
 using ShEC.UMS.App.Views.Authentication;
 using ShEC.UMS.App.ViewModels.Authentication;
 using Microsoft.Extensions.DependencyInjection;
@@ -74,7 +76,9 @@ public static class MauiProgram
 
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<LoginPage>();
+        builder.Services.AddTransient<AppShellViewModel>();
         builder.Services.AddTransient<AppShell>();
+        builder.Services.AddSingleton<INavigationService, NavigationService>();
 
 #if DEBUG
         builder.Logging.AddDebug();
