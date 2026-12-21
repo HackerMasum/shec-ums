@@ -1,4 +1,4 @@
-﻿using ShEC.UMS.Application.Students;
+using ShEC.UMS.Application.Students;
 
 namespace ShEC.UMS.Api.Endpoints;
 
@@ -8,7 +8,8 @@ public static class StudentEndpoints
         this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints.MapGroup("/api/students")
-            .WithTags("Students");
+            .WithTags("Students")
+            .RequireAuthorization("Administrators");
 
         group.MapGet("/", async (
             IStudentService service,
