@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <Color x:Key="BrandPrimary">#1E3A5F</Color>
+    <Color x:Key="BrandAccent">#2563EB</Color>
+    <Color x:Key="BrandAccentLight">#EFF6FF</Color>
+
+    <Color x:Key="SidebarBackground">#0F172A</Color>
+    <Color x:Key="SidebarForeground">#CBD5E1</Color>
+    <Color x:Key="SidebarSelected">#1E3A5F</Color>
+
+    <Color x:Key="BackgroundLight">#F8FAFC</Color>
+    <Color x:Key="BackgroundDark">#0F172A</Color>
+
+    <Color x:Key="SurfaceLight">#FFFFFF</Color>
+    <Color x:Key="SurfaceDark">#1E293B</Color>
+
+    <Color x:Key="TextPrimaryLight">#0F172A</Color>
+    <Color x:Key="TextPrimaryDark">#F8FAFC</Color>
+
+    <Color x:Key="TextSecondaryLight">#64748B</Color>
+    <Color x:Key="TextSecondaryDark">#94A3B8</Color>
+
+    <Color x:Key="BorderLight">#E2E8F0</Color>
+    <Color x:Key="BorderDark">#334155</Color>
+
+    <Color x:Key="SuccessColor">#16A34A</Color>
+    <Color x:Key="DangerColor">#DC2626</Color>
+    <Color x:Key="WarningColor">#D97706</Color>
+    <Color x:Key="InformationColor">#0891B2</Color>
+
+    <x:Double x:Key="FontCaption">12</x:Double>
+    <x:Double x:Key="FontBody">14</x:Double>
+    <x:Double x:Key="FontSubtitle">16</x:Double>
+    <x:Double x:Key="FontTitle">22</x:Double>
+    <x:Double x:Key="FontHeading">28</x:Double>
+    <x:Double x:Key="FontDisplay">36</x:Double>
+
+    <x:Double x:Key="SpaceXS">4</x:Double>
+    <x:Double x:Key="SpaceSM">8</x:Double>
+    <x:Double x:Key="SpaceMD">16</x:Double>
+    <x:Double x:Key="SpaceLG">24</x:Double>
+    <x:Double x:Key="SpaceXL">32</x:Double>
+
+</ResourceDictionary>
