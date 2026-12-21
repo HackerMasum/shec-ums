@@ -1,5 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using ShEC.UMS.App.Configuration;
+using ShEC.UMS.App.Services.Authentication;
+using ShEC.UMS.App.Views.Authentication;
 
 namespace ShEC.UMS.App;
 
@@ -7,15 +9,18 @@ public partial class App : Application
 {
     private readonly BrandingSettings _branding;
     private readonly IServiceProvider _services;
+    private readonly IAuthenticationService _authentication;
 
     public App(
         BrandingSettings branding,
-        IServiceProvider services)
+        IServiceProvider services,
+        IAuthenticationService authentication)
     {
         InitializeComponent();
 
         _branding = branding;
         _services = services;
+        _authentication = authentication;
 
         Resources["BrandPrimary"] =
             Color.FromArgb(_branding.PrimaryColor);
@@ -27,13 +32,120 @@ public partial class App : Application
     protected override Window CreateWindow(
         IActivationState? activationState)
     {
-        var shell = _services.GetRequiredService<AppShell>();
+        var loginPage =
+            _services.GetRequiredService<LoginPage>();
 
-        shell.Title = _branding.ProductName;
+        loginPage.RestoreSavedSessionOnAppearing = true;
 
-        return new Window(shell)
+        var window = new Window(loginPage)
         {
             Title = _branding.ProductName
         };
+
+#if WINDOWS
+        window.Width = 1200;
+        window.Height = 800;
+        window.MinimumWidth = 420;
+        window.MinimumHeight = 520;
+#endif
+
+        AttachLoginNavigation(window, loginPage);
+        AttachSessionNavigation(window);
+
+        return window;
+    }
+
+    private void AttachLoginNavigation(
+        Window window,
+        LoginPage loginPage)
+    {
+        loginPage.AuthenticationSucceeded += OnAuthenticated;
+
+        void OnAuthenticated(object? sender, EventArgs args)
+        {
+            window.Dispatcher.Dispatch(() =>
+            {
+                if (!ReferenceEquals(window.Page, loginPage) ||
+                    !_authentication.IsAuthenticated)
+                {
+                    return;
+                }
+
+                var shell =
+                    _services.GetRequiredService<AppShell>();
+
+                shell.Title = _branding.ProductName;
+
+                AttachLogoutNavigation(window, shell);
+
+                loginPage.AuthenticationSucceeded -= OnAuthenticated;
+
+                window.Page = shell;
+            });
+        }
+    }
+
+    private void AttachLogoutNavigation(
+        Window window,
+        AppShell shell)
+    {
+        shell.LogoutCompleted += OnLoggedOut;
+
+        void OnLoggedOut(object? sender, EventArgs args)
+        {
+            window.Dispatcher.Dispatch(() =>
+            {
+                if (!ReferenceEquals(window.Page, shell))
+                {
+                    return;
+                }
+
+                if (_authentication.CurrentUser is not null)
+                {
+                    return;
+                }
+
+                var loginPage =
+                    _services.GetRequiredService<LoginPage>();
+
+                AttachLoginNavigation(window, loginPage);
+
+                shell.LogoutCompleted -= OnLoggedOut;
+
+                window.Page = loginPage;
+            });
+        }
+    }
+
+    private void AttachSessionNavigation(Window window)
+    {
+        _authentication.AuthenticationStateChanged += OnSessionChanged;
+        window.Destroying += OnWindowDestroying;
+
+        void OnSessionChanged(object? sender, EventArgs args)
+        {
+            window.Dispatcher.Dispatch(() =>
+            {
+                if (window.Page is not AppShell shell ||
+                    shell.IsSigningOut ||
+                    _authentication.CurrentUser is not null)
+                {
+                    return;
+                }
+
+                var loginPage =
+                    _services.GetRequiredService<LoginPage>();
+
+                AttachLoginNavigation(window, loginPage);
+
+                window.Page = loginPage;
+            });
+        }
+
+        void OnWindowDestroying(object? sender, EventArgs args)
+        {
+            _authentication.AuthenticationStateChanged -= OnSessionChanged;
+            window.Destroying -= OnWindowDestroying;
+        }
     }
 }

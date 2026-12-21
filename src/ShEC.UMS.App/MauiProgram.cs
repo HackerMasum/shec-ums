@@ -1,3 +1,5 @@
+using ShEC.UMS.App.Views.Authentication;
+using ShEC.UMS.App.ViewModels.Authentication;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using ShEC.UMS.App.Configuration;
@@ -70,6 +72,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
         builder.Services.AddSingleton<IAuthenticatedApiClient, AuthenticatedApiClient>();
 
+        builder.Services.AddTransient<LoginViewModel>();
+        builder.Services.AddTransient<LoginPage>();
         builder.Services.AddTransient<AppShell>();
 
 #if DEBUG

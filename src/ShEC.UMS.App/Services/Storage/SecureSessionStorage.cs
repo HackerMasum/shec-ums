@@ -120,6 +120,12 @@ public sealed class SecureSessionStorage : ISessionStorage
         try
         {
             _secureStorage.Remove(_storageKey);
+
+            if (await _secureStorage.GetAsync(_storageKey) is not null)
+            {
+                throw new InvalidOperationException(
+                    "The saved session could not be removed.");
+            }
         }
         catch (Exception exception)
         {

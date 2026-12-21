@@ -2,6 +2,8 @@ namespace ShEC.UMS.App.Configuration;
 
 public sealed record BrandingSettings
 {
+    public string InstitutionLogo { get; init; } = "institution_logo.png";
+
     public string ProductName { get; init; } = "ShEC UMS";
 
     public string InstitutionName { get; init; } =

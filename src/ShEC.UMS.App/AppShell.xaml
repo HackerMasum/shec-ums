@@ -4,7 +4,17 @@
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:local="clr-namespace:ShEC.UMS.App"
-    Title="ShEC.UMS.App">
+    Title="ShEC UMS"
+    FlyoutBehavior="Disabled">
+
+    <Shell.ToolbarItems>
+        <ToolbarItem
+            x:Name="LogoutToolbarItem"
+            Text="Sign out"
+            Order="Primary"
+            Priority="0"
+            Clicked="OnLogoutClicked" />
+    </Shell.ToolbarItems>
 
     <ShellContent
         Title="Home"
