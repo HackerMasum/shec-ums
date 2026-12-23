@@ -29,19 +29,19 @@ jobs:
           dotnet-version: 10.0.x
 
       - name: Restore API
-        run: dotnet restore src/ShEC.UMS.Api/ShEC.UMS.Api.csproj
+        run: dotnet restore src/UniCore.Api/UniCore.Api.csproj
 
       - name: Restore Domain tests
-        run: dotnet restore tests/ShEC.UMS.Domain.Tests/ShEC.UMS.Domain.Tests.csproj
+        run: dotnet restore tests/UniCore.Domain.Tests/UniCore.Domain.Tests.csproj
 
       - name: Restore Application tests
-        run: dotnet restore tests/ShEC.UMS.Application.Tests/ShEC.UMS.Application.Tests.csproj
+        run: dotnet restore tests/UniCore.Application.Tests/UniCore.Application.Tests.csproj
 
       - name: Build API
-        run: dotnet build src/ShEC.UMS.Api/ShEC.UMS.Api.csproj --configuration Release --no-restore
+        run: dotnet build src/UniCore.Api/UniCore.Api.csproj --configuration Release --no-restore
 
       - name: Run Domain tests
-        run: dotnet test tests/ShEC.UMS.Domain.Tests/ShEC.UMS.Domain.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
+        run: dotnet test tests/UniCore.Domain.Tests/UniCore.Domain.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
 
       - name: Run Application tests
-        run: dotnet test tests/ShEC.UMS.Application.Tests/ShEC.UMS.Application.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"
+        run: dotnet test tests/UniCore.Application.Tests/UniCore.Application.Tests.csproj --configuration Release --no-restore --logger "console;verbosity=normal"

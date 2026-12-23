@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="UniCore.App.Views.Workspace.WorkspacePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:UniCore.App.ViewModels.Shell"
+    x:DataType="vm:AppShellViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light=#F8FAFC, Dark=#0F172A}">
+
+    <Grid x:Name="WorkspaceGrid"
+          ColumnDefinitions="248,*"
+          ColumnSpacing="0">
+
+        <!-- Institutional navigation -->
+
+        <Grid x:Name="SidebarPanel" Grid.Column="0"
+              BackgroundColor="{StaticResource SidebarBackground}"
+              RowDefinitions="Auto,*,Auto"
+              Padding="12"
+              RowSpacing="12">
+
+            <VerticalStackLayout Spacing="10">
+
+                <Grid ColumnDefinitions="44,*"
+                      ColumnSpacing="8">
+
+                    <Border
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        StrokeShape="RoundRectangle 10"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="4">
+
+                        <Image
+                            Source="{Binding InstitutionLogo}"
+                            Aspect="AspectFit" />
+
+                    </Border>
+
+                    <VerticalStackLayout
+                        Grid.Column="1"
+                        IsVisible="{Binding IsSidebarExpanded}"
+                        VerticalOptions="Center"
+                        Spacing="2">
+
+                        <Label
+                            Text="{Binding ProductName}"
+                            TextColor="White"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="20" />
+
+                        <Label
+                            Text="Management System"
+                            TextColor="#94A3B8"
+                            FontSize="11"
+                            LineBreakMode="TailTruncation" />
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+                <BoxView
+                    HeightRequest="1"
+                    Color="#334155" />
+
+            </VerticalStackLayout>
+
+            <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+
+                <VerticalStackLayout
+                    x:Name="NavigationPanel"
+                    Spacing="3" />
+
+            </ScrollView>
+
+            <VerticalStackLayout
+                Grid.Row="2"
+                Spacing="10">
+
+                <BoxView
+                    HeightRequest="1"
+                    Color="#334155" />
+
+                <Button
+                    x:Name="SignOutButton"
+                    Text="Sign out" ImageSource="nav_logout.png" ContentLayout="Left,10"
+                    BackgroundColor="#1E293B"
+                    TextColor="#FCA5A5"
+                    CornerRadius="8"
+                    FontSize="13"
+                    Padding="4,10"
+                    Clicked="OnSignOutClicked"
+                    SemanticProperties.Description="Sign out of the application" />
+
+                <Label
+                    Text="{Binding ProductVersion}"
+                    IsVisible="{Binding IsSidebarExpanded}"
+                    TextColor="#94A3B8"
+                    FontSize="11"
+                    HorizontalTextAlignment="Center" />
+
+            </VerticalStackLayout>
+
+        </Grid>
+
+        <!-- Main workspace -->
+
+        <Grid Grid.Column="1"
+              RowDefinitions="64,*,Auto"
+              RowSpacing="0">
+
+            <Grid
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E293B}"
+                ColumnDefinitions="Auto,*,Auto"
+                ColumnSpacing="12"
+                Padding="16,8">
+
+                <Button
+                    Grid.Column="0"
+                    Text="&#9776;"
+                    FontSize="20"
+                    WidthRequest="44"
+                    HeightRequest="44"
+                    Padding="0"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding ToggleSidebarCommand}"
+                    SemanticProperties.Description="{Binding SidebarToggleText}" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding PageTitle}"
+                    FontFamily="OpenSansSemibold"
+                    FontSize="18"
+                    LineBreakMode="TailTruncation"
+                    TextColor="{AppThemeBinding Light=#0F172A, Dark=#F8FAFC}"
+                    VerticalOptions="Center" />
+
+                <Grid Grid.Column="2"
+                      ColumnDefinitions="Auto,Auto"
+                      ColumnSpacing="10">
+
+                    <Border
+                        BackgroundColor="{DynamicResource BrandPrimary}"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 22"
+                        WidthRequest="44"
+                        HeightRequest="44"
+                        Padding="0">
+
+                        <Label
+                            Text="{Binding UserInitials}"
+                            TextColor="White"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="15"
+                            HorizontalOptions="Center"
+                            VerticalOptions="Center" />
+
+                    </Border>
+
+                    <VerticalStackLayout
+                        x:Name="ProfileDetails"
+                        Grid.Column="1"
+                        VerticalOptions="Center"
+                        MaximumWidthRequest="180"
+                        Spacing="2">
+
+                        <Label
+                            Text="{Binding DisplayName}"
+                            FontFamily="OpenSansSemibold"
+                            FontSize="13"
+                            LineBreakMode="TailTruncation"
+                            TextColor="{AppThemeBinding Light=#0F172A, Dark=#F8FAFC}" />
+
+                        <Label
+                            Text="{Binding RoleDisplay}"
+                            FontSize="11"
+                            LineBreakMode="TailTruncation"
+                            TextColor="{AppThemeBinding Light=#64748B, Dark=#94A3B8}" />
+
+                    </VerticalStackLayout>
+
+                </Grid>
+
+            </Grid>
+
+            <Grid Grid.Row="1"
+                  RowDefinitions="Auto,*"
+                  Padding="24"
+                  RowSpacing="18">
+
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="{Binding Breadcrumb}"
+                        Style="{StaticResource MutedText}" />
+
+                    <Label
+                        Text="{Binding PageTitle}"
+                        Style="{StaticResource PageHeading}" />
+
+                    <Label
+                        Text="{Binding PageDescription}"
+                        Style="{StaticResource MutedText}" />
+
+                    <Label
+                        Text="{Binding ErrorMessage}"
+                        IsVisible="{Binding HasError}"
+                        Style="{StaticResource ErrorText}" />
+
+                </VerticalStackLayout>
+
+                <ContentView
+                    x:Name="ModuleHost"
+                    Grid.Row="1" />
+
+            </Grid>
+
+            <Grid
+                Grid.Row="2"
+                Padding="16,10"
+                ColumnDefinitions="*,Auto"
+                ColumnSpacing="8"
+                BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E293B}">
+
+                <Label
+                    Text="{Binding InstitutionName}"
+                    Style="{StaticResource MutedText}"
+                    FontSize="11"
+                    LineBreakMode="TailTruncation"
+                    VerticalOptions="Center" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding ProductVersion}"
+                    Style="{StaticResource MutedText}"
+                    FontSize="11"
+                    VerticalOptions="Center" />
+
+            </Grid>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>
