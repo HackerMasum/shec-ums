@@ -1,3 +1,5 @@
+using UniCore.Application.Dashboard;
+using UniCore.Infrastructure.Persistence.Queries;
 using Microsoft.AspNetCore.Identity;
 using UniCore.Infrastructure.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -49,6 +51,7 @@ public static class DependencyInjection
         .AddEntityFrameworkStores<UniCoreDbContext>();
 
         services.AddScoped<IStudentRepository, StudentRepository>();
+        services.AddScoped<IDashboardQueryService, DashboardQueryService>();
 
         return services;
     }

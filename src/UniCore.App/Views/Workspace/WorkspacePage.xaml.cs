@@ -1,3 +1,7 @@
+using UniCore.App.Services.Dashboard;
+using UniCore.App.ViewModels.Dashboard;
+using UniCore.App.Views.Dashboard;
+
 using System.ComponentModel;
 using UniCore.App.Models.Navigation;
 using UniCore.App.ViewModels.Shell;
@@ -7,6 +11,8 @@ namespace UniCore.App.Views.Workspace;
 public partial class WorkspacePage : ContentPage
 {
     private readonly AppShellViewModel _viewModel;
+    private readonly DashboardViewModel _dashboardViewModel;
+    private readonly DashboardView _dashboardView;
 
     private readonly Dictionary<ModuleKey, Button> _navigationButtons =
         new();
@@ -16,12 +22,29 @@ public partial class WorkspacePage : ContentPage
 
     public event EventHandler? SignOutRequested;
 
-    public WorkspacePage(AppShellViewModel viewModel)
+    public WorkspacePage(
+        AppShellViewModel viewModel,
+        IDashboardApi dashboardApi)
     {
         InitializeComponent();
 
         _viewModel = viewModel;
         BindingContext = viewModel;
+
+        var isSuperAdmin =
+            viewModel.User.Roles.Contains("SuperAdmin");
+
+        var isAdministrator =
+            isSuperAdmin ||
+            viewModel.User.Roles.Contains("Admin");
+
+        _dashboardViewModel = new DashboardViewModel(
+            dashboardApi,
+            viewModel.DisplayName,
+            isAdministrator,
+            isSuperAdmin);
+
+        _dashboardView = new DashboardView(_dashboardViewModel);
 
         SizeChanged += OnWorkspaceSizeChanged;
 
@@ -92,7 +115,7 @@ public partial class WorkspacePage : ContentPage
                     TextColor = Color.FromArgb("#94A3B8"),
                     FontSize = 10,
                     FontFamily = "OpenSansSemibold",
-                    Margin = new Thickness(8, 6, 0, 2)
+                    Margin = new Thickness(8, 4, 0, 1)
                 };
 
                 NavigationPanel.Children.Add(heading);
@@ -117,11 +140,11 @@ public partial class WorkspacePage : ContentPage
                         : 11,
 
                     FontFamily = "OpenSansSemibold",
-                    CornerRadius = 8,
-                    HeightRequest = 38,
+                    CornerRadius = 7,
+                    HeightRequest = 34,
 
                     Padding = _viewModel.IsSidebarExpanded
-                        ? new Thickness(10, 2)
+                        ? new Thickness(10, 0)
                         : new Thickness(0),
 
                     HorizontalOptions = LayoutOptions.Fill,
@@ -146,6 +169,8 @@ public partial class WorkspacePage : ContentPage
                             _viewModel.IsSidebarExpanded
                                 ? Microsoft.UI.Xaml.HorizontalAlignment.Left
                                 : Microsoft.UI.Xaml.HorizontalAlignment.Center;
+
+                        nativeButton.MinHeight = 0;
 
                         nativeButton.VerticalContentAlignment =
                             Microsoft.UI.Xaml.VerticalAlignment.Center;
@@ -216,6 +241,13 @@ public partial class WorkspacePage : ContentPage
     private void RenderModule()
     {
         var module = _viewModel.SelectedModule;
+
+        if (module.Key == ModuleKey.Dashboard)
+        {
+            ModuleHost.Content = _dashboardView;
+            _ = _dashboardViewModel.RefreshAsync();
+            return;
+        }
 
         var heading = new Label
         {

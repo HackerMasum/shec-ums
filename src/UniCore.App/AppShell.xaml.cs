@@ -1,3 +1,4 @@
+using UniCore.App.Services.Dashboard;
 using UniCore.App.Services.Authentication;
 using UniCore.App.ViewModels.Shell;
 using UniCore.App.Views.Workspace;
@@ -17,13 +18,13 @@ public partial class AppShell : Shell
 
     public AppShell(
         IAuthenticationService authentication,
-        AppShellViewModel viewModel)
+        AppShellViewModel viewModel, IDashboardApi dashboardApi)
     {
         InitializeComponent();
 
         _authentication = authentication;
 
-        _workspace = new WorkspacePage(viewModel);
+        _workspace = new WorkspacePage(viewModel, dashboardApi);
 
         _workspace.SignOutRequested += OnLogoutClicked;
 

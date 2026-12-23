@@ -88,6 +88,9 @@ public partial class App : Application
                 loginPage.AuthenticationSucceeded -= OnAuthenticated;
 
                 window.Page = shell;
+#if WINDOWS
+                UniCore.App.Platforms.Windows.WindowPlacement.CenterOnDisplay(window, window.Page is AppShell);
+#endif
             });
         }
     }
@@ -120,6 +123,9 @@ public partial class App : Application
                 shell.LogoutCompleted -= OnLoggedOut;
 
                 window.Page = loginPage;
+#if WINDOWS
+                UniCore.App.Platforms.Windows.WindowPlacement.CenterOnDisplay(window, window.Page is AppShell);
+#endif
             });
         }
     }
@@ -146,6 +152,9 @@ public partial class App : Application
                 AttachLoginNavigation(window, loginPage);
 
                 window.Page = loginPage;
+#if WINDOWS
+                UniCore.App.Platforms.Windows.WindowPlacement.CenterOnDisplay(window, window.Page is AppShell);
+#endif
             });
         }
 

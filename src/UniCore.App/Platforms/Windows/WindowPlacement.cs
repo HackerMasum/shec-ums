@@ -9,14 +9,18 @@ namespace UniCore.App.Platforms.Windows;
 
 internal static class WindowPlacement
 {
-    private const double PreferredWidth = 1000;
-    private const double PreferredHeight = 650;
+    private const double LoginWidth = 1000;
+    private const double WorkspaceWidth = 1200;
+    private const double LoginHeight = 650;
+    private const double WorkspaceHeight = 760;
     private const double ScreenMargin = 24;
 
     [DllImport("user32.dll")]
     private static extern uint GetDpiForWindow(IntPtr hwnd);
 
-    public static void CenterOnDisplay(Window window)
+    public static void CenterOnDisplay(
+        Window window,
+        bool isWorkspace = false)
     {
         if (window.Handler?.PlatformView
             is not Microsoft.UI.Xaml.Window nativeWindow)
@@ -65,11 +69,11 @@ internal static class WindowPlacement
             Math.Max(1, workArea.Height - margin * 2);
 
         var width = Math.Min(
-            (int)Math.Round(PreferredWidth * scale),
+            (int)Math.Round((isWorkspace ? WorkspaceWidth : LoginWidth) * scale),
             availableWidth);
 
         var height = Math.Min(
-            (int)Math.Round(PreferredHeight * scale),
+            (int)Math.Round((isWorkspace ? WorkspaceHeight : LoginHeight) * scale),
             availableHeight);
 
         var x = workArea.X +

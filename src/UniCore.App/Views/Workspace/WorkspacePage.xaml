@@ -18,7 +18,7 @@
               BackgroundColor="{StaticResource SidebarBackground}"
               RowDefinitions="Auto,*,Auto"
               Padding="12"
-              RowSpacing="12">
+              RowSpacing="8">
 
             <VerticalStackLayout Spacing="10">
 
@@ -67,11 +67,11 @@
 
             </VerticalStackLayout>
 
-            <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Never">
+            <ScrollView Grid.Row="1" VerticalScrollBarVisibility="Default">
 
                 <VerticalStackLayout
                     x:Name="NavigationPanel"
-                    Spacing="3" />
+                    Spacing="2" />
 
             </ScrollView>
 
@@ -108,14 +108,14 @@
         <!-- Main workspace -->
 
         <Grid Grid.Column="1"
-              RowDefinitions="64,*,Auto"
+              RowDefinitions="58,*,Auto"
               RowSpacing="0">
 
             <Grid
                 BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E293B}"
                 ColumnDefinitions="Auto,*,Auto"
                 ColumnSpacing="12"
-                Padding="16,8">
+                Padding="16,6">
 
                 <Button
                     Grid.Column="0"
@@ -187,18 +187,16 @@
 
             <Grid Grid.Row="1"
                   RowDefinitions="Auto,*"
-                  Padding="24"
-                  RowSpacing="18">
+                  Padding="20,12"
+                  RowSpacing="10">
 
-                <VerticalStackLayout Spacing="8">
+                <VerticalStackLayout Spacing="4">
 
                     <Label
                         Text="{Binding Breadcrumb}"
                         Style="{StaticResource MutedText}" />
 
-                    <Label
-                        Text="{Binding PageTitle}"
-                        Style="{StaticResource PageHeading}" />
+
 
                     <Label
                         Text="{Binding PageDescription}"
@@ -219,7 +217,7 @@
 
             <Grid
                 Grid.Row="2"
-                Padding="16,10"
+                Padding="16,6"
                 ColumnDefinitions="*,Auto"
                 ColumnSpacing="8"
                 BackgroundColor="{AppThemeBinding Light=#FFFFFF, Dark=#1E293B}">

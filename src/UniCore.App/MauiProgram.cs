@@ -1,3 +1,4 @@
+using UniCore.App.Services.Dashboard;
 using UniCore.App.ViewModels.Shell;
 using UniCore.App.Services.Navigation;
 using UniCore.App.Views.Authentication;
@@ -73,6 +74,7 @@ public static class MauiProgram
         builder.Services.AddSingleton<SessionState>();
         builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
         builder.Services.AddSingleton<IAuthenticatedApiClient, AuthenticatedApiClient>();
+        builder.Services.AddSingleton<IDashboardApi, DashboardApi>();
 
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<LoginPage>();
