@@ -188,7 +188,7 @@ The following features are outside the immediate MVP scope:
 Clone the repository from its current GitHub location:
 
 ```powershell
-git clone https://github.com/HackerMasum/shec-ums.git
+git clone https://github.com/HackerMasum/unicore.git
 cd shec-ums
 ```
 
