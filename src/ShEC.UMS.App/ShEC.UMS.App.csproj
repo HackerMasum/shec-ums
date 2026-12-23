@@ -28,7 +28,7 @@
 		<MauiXamlInflator>SourceGen</MauiXamlInflator>
 
 		<!-- Display name -->
-		<ApplicationTitle>ShEC UMS</ApplicationTitle>
+		<ApplicationTitle>UniCore</ApplicationTitle>
 
 		<!-- App Identifier -->
 		<ApplicationId>com.shec.ums</ApplicationId>
@@ -49,15 +49,15 @@
 
 	<ItemGroup>
 		<!-- App Icon -->
-		<MauiIcon Include="Resources\AppIcon\shec_icon.png" Color="#FFFFFF" BaseSize="512,512" />
+		<MauiIcon Include="Resources\AppIcon\unicore_icon.png" Color="#FFFFFF" BaseSize="512,512" />
 
 		<!-- Splash Screen -->
-		<MauiSplashScreen Include="Resources\Splash\shec_splash.png" Color="#FFFFFF" BaseSize="192,192" />
+		<MauiSplashScreen Include="Resources\Splash\unicore_splash.png" Color="#FFFFFF" BaseSize="192,192" />
 
 		<!-- Images -->
 		<MauiImage Include="Resources\Images\*" />
 		<MauiImage Update="Resources\Images\dotnet_bot.png" Resize="True" BaseSize="300,185" />
-		
+
 		<!-- Custom Fonts -->
 		<MauiFont Include="Resources\Fonts\*" />
 

@@ -48,7 +48,7 @@ public partial class AppShell : Shell
         {
             var confirmed = await DisplayAlertAsync(
                 "Sign out",
-                "Are you sure you want to sign out of ShEC UMS?",
+                "Are you sure you want to sign out of UniCore?",
                 "Sign out",
                 "Cancel");
 

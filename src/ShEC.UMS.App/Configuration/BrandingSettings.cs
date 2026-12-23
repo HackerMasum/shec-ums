@@ -2,15 +2,15 @@ namespace ShEC.UMS.App.Configuration;
 
 public sealed record BrandingSettings
 {
-    public string InstitutionLogo { get; init; } = "institution_logo.png";
+    public string InstitutionLogo { get; init; } = "unicore_symbol.png";
 
-    public string ProductName { get; init; } = "ShEC UMS";
+    public string ProductName { get; init; } = "UniCore";
 
     public string InstitutionName { get; init; } =
-        "Shyamoli Engineering College";
+        "University Management System";
 
     public string ProductDescription { get; init; } =
-        "University Management System";
+        "Integrated Academic & Administrative Platform";
 
     public string PrimaryColor { get; init; } = "#1E3A5F";
 
