@@ -1,3 +1,4 @@
+using UniCore.App.Services.Students;
 using UniCore.App.Services.Dashboard;
 using UniCore.App.ViewModels.Shell;
 using UniCore.App.Services.Navigation;
@@ -75,6 +76,8 @@ public static class MauiProgram
         builder.Services.AddSingleton<IAuthenticationService, AuthenticationService>();
         builder.Services.AddSingleton<IAuthenticatedApiClient, AuthenticatedApiClient>();
         builder.Services.AddSingleton<IDashboardApi, DashboardApi>();
+        builder.Services.AddSingleton<IStudentApi, StudentApi>();
+        builder.Services.AddSingleton<IStudentPhotoApi, StudentPhotoApi>();
 
         builder.Services.AddTransient<LoginViewModel>();
         builder.Services.AddTransient<LoginPage>();

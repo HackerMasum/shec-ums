@@ -22,7 +22,7 @@ public sealed class NavigationService : INavigationService
                 "Management",
                 "Manage student records and enrollment information.",
                 "ST",
-                false),
+                true),
 
             new NavigationModule(
                 ModuleKey.Academic,

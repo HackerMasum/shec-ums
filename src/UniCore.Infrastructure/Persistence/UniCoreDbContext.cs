@@ -13,6 +13,8 @@ public sealed class UniCoreDbContext(
 {
     public DbSet<Student> Students => Set<Student>();
 
+    public DbSet<StudentPhoto> StudentPhotos => Set<StudentPhoto>();
+
     public DbSet<RefreshToken> RefreshTokens =>
         Set<RefreshToken>();
 
@@ -26,6 +28,7 @@ public sealed class UniCoreDbContext(
             .HasDatabaseName("EmailIndex");
 
         modelBuilder.ApplyConfiguration(new StudentConfiguration());
+        modelBuilder.ApplyConfiguration(new StudentPhotoConfiguration());
 
         modelBuilder.ApplyConfiguration(
             new RefreshTokenConfiguration());

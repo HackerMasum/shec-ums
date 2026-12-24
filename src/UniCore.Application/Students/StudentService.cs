@@ -1,4 +1,4 @@
-﻿using UniCore.Domain.Students;
+using UniCore.Domain.Students;
 
 namespace UniCore.Application.Students;
 
@@ -42,8 +42,10 @@ public sealed class StudentService(
                 student.StudentNumber);
         }
 
-        await studentRepository.AddAsync(
-            student, cancellationToken);
+        if (request.Profile is not null)
+            student.UpdateProfile(request.Profile);
+
+        await studentRepository.AddAsync(student, cancellationToken);
 
         return Map(student);
     }
@@ -74,13 +76,21 @@ public sealed class StudentService(
                 validated.StudentNumber);
         }
 
+        if (request.Profile is not null)
+        {
+            // Validate before modifying the tracked entity.
+            validated.UpdateProfile(request.Profile);
+        }
+
         student.Update(
             validated.StudentNumber,
             validated.FirstName,
             validated.LastName);
 
-        await studentRepository.UpdateAsync(
-            student, cancellationToken);
+        if (request.Profile is not null)
+            student.UpdateProfile(validated.GetProfile());
+
+        await studentRepository.UpdateAsync(student, cancellationToken);
 
         return Map(student);
     }
@@ -108,6 +118,9 @@ public sealed class StudentService(
             student.StudentNumber,
             student.FirstName,
             student.LastName,
-            student.FullName);
+            student.FullName,
+            student.GetProfile(),
+            student.CreatedAtUtc,
+            student.UpdatedAtUtc);
     }
 }

@@ -11,7 +11,7 @@ namespace UniCore.App.Views.Workspace;
 public partial class WorkspacePage : ContentPage
 {
     private readonly AppShellViewModel _viewModel;
-    private readonly DashboardViewModel _dashboardViewModel;
+    private readonly UniCore.App.Views.Students.StudentsView _studentsView; private readonly DashboardViewModel _dashboardViewModel;
     private readonly DashboardView _dashboardView;
 
     private readonly Dictionary<ModuleKey, Button> _navigationButtons =
@@ -24,9 +24,9 @@ public partial class WorkspacePage : ContentPage
 
     public WorkspacePage(
         AppShellViewModel viewModel,
-        IDashboardApi dashboardApi)
+        IDashboardApi dashboardApi, UniCore.App.Services.Students.IStudentApi studentApi, UniCore.App.Services.Students.IStudentPhotoApi photoApi)
     {
-        InitializeComponent();
+        InitializeComponent(); _studentsView = new UniCore.App.Views.Students.StudentsView(studentApi, photoApi);
 
         _viewModel = viewModel;
         BindingContext = viewModel;
@@ -240,7 +240,7 @@ public partial class WorkspacePage : ContentPage
 
     private void RenderModule()
     {
-        var module = _viewModel.SelectedModule;
+        var module = _viewModel.SelectedModule; if (module.Key == ModuleKey.Students) { ModuleHost.Content = _studentsView; _ = _studentsView.RefreshAsync(); return; }
 
         if (module.Key == ModuleKey.Dashboard)
         {

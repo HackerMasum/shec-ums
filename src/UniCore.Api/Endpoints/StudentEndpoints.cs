@@ -115,6 +115,8 @@ public static class StudentEndpoints
         })
         .WithName("DeleteStudent");
 
+        group.MapStudentPhotoEndpoints();
+
         return endpoints;
     }
 }

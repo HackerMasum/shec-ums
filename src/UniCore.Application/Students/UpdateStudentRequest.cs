@@ -1,6 +1,9 @@
-﻿namespace UniCore.Application.Students;
+using UniCore.Domain.Students;
+
+namespace UniCore.Application.Students;
 
 public sealed record UpdateStudentRequest(
     string StudentNumber,
     string FirstName,
-    string LastName);
+    string LastName,
+    StudentProfile? Profile = null);
