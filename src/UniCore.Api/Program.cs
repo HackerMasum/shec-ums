@@ -67,5 +67,6 @@ app.MapAuthenticationEndpoints();
 app.MapStudentEndpoints();
 
 app.MapDashboardEndpoints();
+app.MapAcademicEndpoints();
 
 app.Run();

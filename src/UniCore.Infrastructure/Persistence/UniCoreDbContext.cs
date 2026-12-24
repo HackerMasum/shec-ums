@@ -29,6 +29,7 @@ public sealed class UniCoreDbContext(
 
         modelBuilder.ApplyConfiguration(new StudentConfiguration());
         modelBuilder.ApplyConfiguration(new StudentPhotoConfiguration());
+        AcademicConfiguration.Configure(modelBuilder);
 
         modelBuilder.ApplyConfiguration(
             new RefreshTokenConfiguration());

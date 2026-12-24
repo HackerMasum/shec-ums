@@ -28,9 +28,9 @@ public sealed class NavigationService : INavigationService
                 ModuleKey.Academic,
                 "Academic Management",
                 "Management",
-                "Manage departments, programs, semesters and courses.",
+                "Manage faculties, departments, programs, semesters and courses.",
                 "AC",
-                false),
+                true),
 
             new NavigationModule(
                 ModuleKey.Teachers,

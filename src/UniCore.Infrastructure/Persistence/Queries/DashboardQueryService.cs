@@ -23,8 +23,8 @@ public sealed class DashboardQueryService(
 
         return new DashboardSummary(
             TotalStudents: totalStudents,
-            TotalDepartments: null,
-            TotalCourses: null,
+            TotalDepartments: await db.Set<UniCore.Domain.Academic.Department>().CountAsync(cancellationToken),
+            TotalCourses: await db.Set<UniCore.Domain.Academic.Course>().CountAsync(cancellationToken),
             TotalUsers: totalUsers,
             GeneratedAtUtc: DateTimeOffset.UtcNow);
     }

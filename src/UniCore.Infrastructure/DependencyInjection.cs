@@ -52,6 +52,7 @@ public static class DependencyInjection
 
         services.AddScoped<IStudentRepository, StudentRepository>();
         services.AddScoped<IDashboardQueryService, DashboardQueryService>();
+        services.AddScoped<UniCore.Application.Academic.IAcademicService, AcademicService>();
 
         return services;
     }

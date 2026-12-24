@@ -13,6 +13,7 @@ public partial class WorkspacePage : ContentPage
     private readonly AppShellViewModel _viewModel;
     private readonly UniCore.App.Views.Students.StudentsView _studentsView; private readonly DashboardViewModel _dashboardViewModel;
     private readonly DashboardView _dashboardView;
+    private readonly UniCore.App.Views.Academic.AcademicView _academicView;
 
     private readonly Dictionary<ModuleKey, Button> _navigationButtons =
         new();
@@ -24,9 +25,10 @@ public partial class WorkspacePage : ContentPage
 
     public WorkspacePage(
         AppShellViewModel viewModel,
-        IDashboardApi dashboardApi, UniCore.App.Services.Students.IStudentApi studentApi, UniCore.App.Services.Students.IStudentPhotoApi photoApi)
+        IDashboardApi dashboardApi, UniCore.App.Services.Students.IStudentApi studentApi, UniCore.App.Services.Students.IStudentPhotoApi photoApi, UniCore.App.Services.Academic.AcademicApi academicApi)
     {
         InitializeComponent(); _studentsView = new UniCore.App.Views.Students.StudentsView(studentApi, photoApi);
+        _academicView = new UniCore.App.Views.Academic.AcademicView(academicApi);
 
         _viewModel = viewModel;
         BindingContext = viewModel;
@@ -241,6 +243,13 @@ public partial class WorkspacePage : ContentPage
     private void RenderModule()
     {
         var module = _viewModel.SelectedModule; if (module.Key == ModuleKey.Students) { ModuleHost.Content = _studentsView; _ = _studentsView.RefreshAsync(); return; }
+
+        if (module.Key == ModuleKey.Academic)
+        {
+            ModuleHost.Content = _academicView;
+            _ = _academicView.RefreshAsync();
+            return;
+        }
 
         if (module.Key == ModuleKey.Dashboard)
         {
