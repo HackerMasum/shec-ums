@@ -77,7 +77,8 @@ public sealed class AcademicService(UniCoreDbContext db) : IAcademicService
             var hasActiveChildren = existing switch
             {
                 Faculty => await HasActiveChildren<Department>(existing.Id, ct),
-                Department => await HasActiveChildren<Program>(existing.Id, ct),
+                Department => await HasActiveChildren<Program>(existing.Id, ct) ||
+                    await db.Set<UniCore.Domain.Teachers.Teacher>().AnyAsync(x => x.DepartmentId == existing.Id && x.Status == "Active", ct),
                 Program => await HasActiveChildren<Semester>(existing.Id, ct),
                 Semester => await HasActiveChildren<Course>(existing.Id, ct),
                 _ => false

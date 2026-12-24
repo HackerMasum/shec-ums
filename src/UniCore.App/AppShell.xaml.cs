@@ -18,13 +18,13 @@ public partial class AppShell : Shell
 
     public AppShell(
         IAuthenticationService authentication,
-        AppShellViewModel viewModel, IDashboardApi dashboardApi, UniCore.App.Services.Students.IStudentApi studentApi, UniCore.App.Services.Students.IStudentPhotoApi photoApi, UniCore.App.Services.Academic.AcademicApi academicApi)
+        AppShellViewModel viewModel, IDashboardApi dashboardApi, UniCore.App.Services.Students.IStudentApi studentApi, UniCore.App.Services.Students.IStudentPhotoApi photoApi, UniCore.App.Services.Academic.AcademicApi academicApi, UniCore.App.Services.Teachers.TeacherApi teacherApi)
     {
         InitializeComponent();
 
         _authentication = authentication;
 
-        _workspace = new WorkspacePage(viewModel, dashboardApi, studentApi, photoApi, academicApi);
+        _workspace = new WorkspacePage(viewModel, dashboardApi, studentApi, photoApi, academicApi, teacherApi);
 
         _workspace.SignOutRequested += OnLogoutClicked;
 

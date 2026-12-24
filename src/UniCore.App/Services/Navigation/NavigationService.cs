@@ -38,7 +38,7 @@ public sealed class NavigationService : INavigationService
                 "Management",
                 "Manage faculty information and assignments.",
                 "TC",
-                false),
+                true),
 
             new NavigationModule(
                 ModuleKey.Attendance,
